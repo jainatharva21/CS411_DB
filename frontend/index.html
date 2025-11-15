@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoLens</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Spring Boot will serve this from src/main/resources/static/css -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN (shown first) ===== -->
+<div id="login-screen" class="login-screen">
+    <!-- LOGIN FORM -->
+    <div id="login-form" class="login-card">
+        <h1 class="login-title">EcoLens</h1>
+        <p class="login-subtitle">Log in to continue</p>
+
+        <label class="login-label" for="login-email">Email</label>
+        <input id="login-email" class="login-input" type="email"
+               placeholder="you@example.com">
+
+        <label class="login-label" for="login-password">Password</label>
+        <input id="login-password" class="login-input" type="password"
+               placeholder="••••••••">
+
+        <button id="login-btn" class="btn-pill login-btn">Log In</button>
+
+        <p class="login-hint">
+            (Currently mocked – any email &amp; password will log you in.
+            Backend hook via Spring Boot will go here.)
+        </p>
+
+        <p class="login-toggle">
+            Don't have an account? 
+            <a href="#" id="show-register-link" class="link-text">Create Account</a>
+        </p>
+    </div>
+
+    <!-- REGISTRATION FORM -->
+    <div id="register-form" class="login-card hidden">
+        <h1 class="login-title">EcoLens</h1>
+        <p class="login-subtitle">Create your account</p>
+
+        <label class="login-label" for="register-user-id">User ID</label>
+        <input id="register-user-id" class="login-input" type="text"
+               placeholder="Choose a unique user ID">
+
+        <label class="login-label" for="register-email">Email</label>
+        <input id="register-email" class="login-input" type="email"
+               placeholder="you@example.com">
+
+        <label class="login-label" for="register-password">Password</label>
+        <input id="register-password" class="login-input" type="password"
+               placeholder="••••••••">
+
+        <button id="register-btn" class="btn-pill login-btn">Create Account</button>
+
+        <p class="login-hint">
+            (Mock registration – user data stored locally.
+            Backend hook via Spring Boot will go here.)
+        </p>
+
+        <p class="login-toggle">
+            Already have an account? 
+            <a href="#" id="show-login-link" class="link-text">Log In</a>
+        </p>
+    </div>
+</div>
+
+<!-- ===== MAIN APP (hidden until login) ===== -->
+<header class="hidden">
+    <div class="top-bar">
+        <div class="brand">EcoLens</div>
+        <nav>
+            <button data-view="home" class="active">HOME</button>
+            <button data-view="details">Product Details</button>
+            <button data-view="recs">Recommendations</button>
+            <button data-view="profile">Profile</button>
+        </nav>
+    </div>
+</header>
+
+<main class="hidden">
+    <!-- ========== HOME ========== -->
+    <section id="view-home" class="section active">
+        <div class="search-container">
+            <div class="search-icon"></div>
+            <input id="search-input" type="text" placeholder="Search for products">
+            <button id="search-btn" class="btn-pill">Search</button>
+        </div>
+
+        <div class="scan-wrapper">
+            <button id="scan-btn" class="btn-pill">Scan Barcode</button>
+        </div>
+
+        <div>
+            <div class="section-title">Recent History</div>
+            <div id="recent-history" class="list-strip">
+                <!-- Filled dynamically -->
+            </div>
+        </div>
+
+        <div>
+            <div class="section-title">Favourites</div>
+            <div id="favourites-strip" class="list-strip">
+                <!-- Filled dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRODUCT DETAILS ========== -->
+    <section id="view-details" class="section">
+        <h1 id="details-product-name">Product Name</h1>
+        <div class="details-layout">
+            <div>
+                <div class="gauge-container">
+                    <div>Health &amp; Allergy Score</div>
+                    <div class="gauge">
+                        <div id="gauge-needle" class="gauge-needle"></div>
+                        <div class="gauge-center-dot"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="align-items:flex-start;">
+                <div style="flex:1;">
+                    <div class="section-title">Ingredients</div>
+                    <ol id="ingredients-list"></ol>
+                </div>
+                <div style="flex:1; border-left:2px solid #000; padding-left:1rem;">
+                    <div class="section-title">Risk Chart</div>
+                    <div class="risk-row">
+                        <div>Sugar</div>
+                        <div class="risk-bar">
+                            <div id="risk-sugar" class="risk-bar-fill"></div>
+                        </div>
+                    </div>
+                    <div class="risk-row">
+                        <div>Additives</div>
+                        <div class="risk-bar">
+                            <div id="risk-additives" class="risk-bar-fill"></div>
+                        </div>
+                    </div>
+                    <div class="risk-row">
+                        <div>Allergens</div>
+                        <div class="risk-bar">
+                            <div id="risk-allergens" class="risk-bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="add-to-cart-area">
+            <button id="details-add-to-cart" class="btn-pill">Add to Cart</button>
+        </div>
+    </section>
+
+    <!-- ========== RECOMMENDATIONS ========== -->
+    <section id="view-recs" class="section">
+        <h1>Recommendations</h1>
+        <div id="recommend-grid" class="recommend-grid">
+            <!-- Filled dynamically -->
+        </div>
+    </section>
+
+    <!-- ========== PROFILE ========== -->
+    <section id="view-profile" class="section">
+        <h1>Profile</h1>
+        <div class="profile-layout">
+            <div class="profile-left">
+                <div class="avatar"></div>
+                <div class="profile-name" id="profile-username">Username</div>
+                <button id="edit-name-btn" class="btn-pill" style="margin-top:0.4rem;">Edit</button>
+                <button id="logout-btn" class="btn-pill" style="margin-top:0.4rem; background:#ff6b6b; color:#fff;">Logout</button>
+
+                <div style="margin-top:1rem;">
+                    <div class="section-title">Diet Preference</div>
+                    <ul id="diet-preferences" class="diet-list">
+                        <li>Vegetarian</li>
+                        <li>Nut allergy</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="border-left:2px solid #000; padding-left:1.25rem;">
+                <div class="section-title">Favourites</div>
+                <div id="profile-favourites" class="list-strip"></div>
+
+                <div class="section-title">Past History</div>
+                <div id="profile-history" class="list-strip"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Spring Boot will serve this from src/main/resources/static/js -->
+<script src="script.js"></script>
+</body>
+</html>
